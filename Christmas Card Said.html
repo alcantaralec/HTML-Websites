@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Christmas Card</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Nunito:wght@400;600;700&family=Caveat:wght@500&display=swap');
+@font-face {
+  font-family: 'Starjedi';
+  src: url('fonts/Starjedi.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(145deg,#292929,#080047);
+  font-family: 'Fredoka', sans-serif;
+  color: #ffe81f;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden;
+  padding: 25px;
+}
+
+main {
+  width: min(100%, 550px);
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+h1,h2 {
+  font-family: 'Starjedi', sans-serif;
+}
+
+h1 { font-size: 2.7rem; margin: 10px 0; }
+p { line-height: 1.7; }
+
+.subtitle {
+  letter-spacing: 3px;
+  font-size: .75rem;
+  text-transform: uppercase;
+}
+
+.mascot {
+  font-size: 100px;
+  animation: float 3s ease-in-out infinite;
+  margin: 15px;
+  filter: drop-shadow(0 8px 8px #648fa344);
+}
+
+button {
+  background: #ffe81f;
+  color: rgb(0, 0, 0);
+  border: 0;
+  padding: 14px 28px;
+  border-radius: 30px;
+  font: 600 1rem 'Fredoka';
+  cursor: pointer;
+  box-shadow: 0 5px 0 #bba800;
+  transition: .25s;
+  margin: 12px;
+}
+
+button:hover {
+  transform: translateY(-3px) scale(1.04);
+}
+
+.envelope {
+  background: #fff7eb;
+  width: 250px;
+  height: 155px;
+  margin: 35px auto;
+  border-radius: 10px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 10px 25px #598da333;
+  cursor: pointer;
+  transition: .5s;
+}
+
+.envelope::before {
+  content: "✉️";
+  font-size: 65px;
+}
+
+.envelope:hover { transform: rotate(-3deg) scale(1.04); }
+
+.letter {
+  background: #91aeff;
+  border: 2px solid #f1d9c8;
+  border-radius: 18px;
+  padding: 30px;
+  text-align: left;
+  box-shadow: 0 12px 30px #598da322;
+  animation: appear .8s ease;
+  animation: float 5s ease-in-out infinite;
+}
+
+.letter h2 {
+  text-align: center;
+  color: #ffe81f;
+  font-size: 2rem;
+}
+
+.letter p {
+  font-size: 1rem;
+  color: #000000;
+}
+
+.signature {
+  font: 2rem 'Caveat', cursive;
+  color: #ffe81f;
+  text-align: right;
+}
+
+.hidden { display: none; }
+
+.final {
+  font: 2rem 'Fredoka';
+  color: #ffe81f;
+  animation: appear 1s ease;
+}
+
+.flower {
+  position: fixed;
+  font-size: 30px;
+  opacity: .65;
+  animation: float 5s ease-in-out infinite;
+  z-index: 0;
+}
+
+.f1 { top: 8%; left: 8%; }
+.f2 { top: 15%; right: 8%; animation-delay: 1s; }
+.f3 { bottom: 10%; left: 12%; animation-delay: 2s; }
+.f4 { bottom: 12%; right: 10%; animation-delay: .5s; }
+
+@keyframes float {
+  0%,100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-5px) rotate(1deg); }
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="flower f1">💫</div>
+<div class="flower f2">✨</div>
+<div class="flower f3">⭐</div>
+<div class="flower f4">💫</div>
+
+<main>
+
+<section id="welcome">
+  <div class="subtitle">A message from a galaxy far far away...</div>
+  <div class="mascot">🎁</div>
+  <h1>Mensaje Entrante</h1>
+  <p></p>
+  <button onclick="openEnvelope()">Aceptar Transmisión</button>
+</section>
+
+<section id="envelopeSection" class="hidden">
+  <div class="subtitle">Un mensaje navideño para</div>
+  <h1>omar Said ochoa</h1>
+  <p></p>
+  <div class="envelope" onclick="openLetter()"></div>
+  <button onclick="openLetter()">Abrir La Transmisión ✉️</button>
+</section>
+
+<section id="letterSection" class="hidden">
+  <div class="letter">
+    <div style="text-align:center;font-size:35px">
+      <img src="Stormtrooper.webp" alt="Image" style="width: 100px; height: 100px; vertical-align:middle; object-fit:contain;">
+      <img src="Darthvader.webp" alt="Image" style="width: 100px; height: 100px; vertical-align:middle; object-fit:contain;">
+      <img src="Scout Trooper.webp" alt="Image" style="width: 85px; height: 85px; vertical-align:middle; object-fit:contain;">
+    </div>
+    <h2>Mensaje Entrante</h2>
+
+    <p>
+      ¡Felices fiestas!
+    </p>
+
+    <p>
+      Espero que disfrutes mucho de tus vacaciones de invierno.
+      Que tengas tiempo para disfrutar de tu familia,
+      tus amigos, y todas aquellas personas que aportan alegría a tu vida.
+    </p>
+
+    <p>
+      Ha sido un placer verte evolucionar como diseñador.
+      Varios de tus trabajos me han llamado bastante la atención.
+      Espero que algún día podamos colaborar juntos en algún proyecto.
+    </p>
+
+    <p>
+      ¡Te deseo lo mejor y espero que te lleguen muchos regalos en esta Navidad! Nos vemos el proximo semestre!
+    </p>
+
+    <div class="signature">-Alec ✨</div>
+  </div>
+
+  <button onclick="location.reload()">Volver A Inicio ↻</button>
+</section>
+
+</main>
+
+<script>
+function showSection(id) {
+  document.querySelectorAll('main > section')
+    .forEach(section => section.classList.add('hidden'));
+
+  document.getElementById(id).classList.remove('hidden');
+}
+
+function openEnvelope() {
+  showSection('envelopeSection');
+}
+
+function openLetter() {
+  showSection('letterSection');
+}
+
+</script>
+
+</body>
+</html>
